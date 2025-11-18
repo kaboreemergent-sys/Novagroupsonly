@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Groups Online</title>
+<style>
+  body { font-family:'Segoe UI',sans-serif; margin:0; padding:0; background:#f0f4f8; color:#1e293b; }
+  a { text-decoration:none; color:inherit; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 40px; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+  nav h1 { margin:0; font-size:1.5rem; font-weight:bold; color:#4f46e5; }
+  nav p { margin:0; font-size:0.85rem; color:#64748b; }
+  nav .nav-links { display:flex; align-items:center; gap:15px; }
+  nav button { background:#4f46e5; color:white; border:none; padding:8px 16px; border-radius:8px; cursor:pointer; transition:0.3s; }
+  nav button:hover { background:#4338ca; }
+
+  header { display:flex; flex-wrap:wrap; max-width:1200px; margin:auto; padding:60px 20px; gap:30px; }
+  header .hero-text { flex:1; min-width:300px; }
+  header .hero-text h2 { font-size:2.5rem; margin-bottom:20px; }
+  header .hero-text p { margin-bottom:25px; color:#475569; }
+  header .hero-text button { background:#0ea5e9; color:white; padding:12px 25px; border:none; border-radius:10px; cursor:pointer; font-weight:bold; transition:0.3s; }
+  header .hero-text button:hover { background:#0284c7; }
+
+  .hero-cards { flex:1; display:flex; flex-direction:column; gap:20px; }
+  .card { background:white; border-radius:15px; padding:20px; box-shadow:0 5px 15px rgba(0,0,0,0.05); transition:0.3s; }
+  .card:hover { box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+  .card h3 { margin-top:0; color:#4f46e5; }
+  .card p { margin:5px 0; color:#475569; }
+
+  section { max-width:1200px; margin:auto; padding:50px 20px; }
+  section h3 { font-size:2rem; margin-bottom:30px; text-align:center; }
+  .features, .pricing { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+  .features .card, .pricing .card { flex:1; min-width:250px; }
+
+  .pricing button { width:100%; padding:12px 0; border:none; border-radius:10px; font-weight:bold; cursor:pointer; transition:0.3s; }
+  .pricing .highlight button { background:#4f46e5; color:white; }
+  .pricing .highlight button:hover { background:#4338ca; }
+  .pricing button:hover { background:#e0e7ff; }
+
+  footer { background:#fff; text-align:center; padding:25px 10px; color:#64748b; margin-top:40px; font-size:0.85rem; }
+
+  /* Modal */
+  .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; }
+  .modal-content { background:white; padding:20px; border-radius:10px; max-width:400px; width:90%; text-align:left; position:relative; }
+  .modal-content h4 { margin-top:0; }
+  .modal-close { position:absolute; top:10px; right:15px; cursor:pointer; font-weight:bold; }
+  .modal input { width:100%; padding:10px; margin:5px 0; border-radius:6px; border:1px solid #cbd5e1; }
+  .modal button { margin-top:10px; width:100%; padding:12px; border:none; border-radius:8px; background:#4f46e5; color:white; font-weight:bold; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <h1>Nova Groups Online</h1>
+    <p>Banque en ligne — simple et sûre</p>
+  </div>
+  <div class="nav-links">
+    <a href="#">Fonctionnalités</a>
+    <a href="#">Tarifs</a>
+    <a href="#">Sécurité</a>
+    <button onclick="openModal()">Ouvrir un compte</button>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-text">
+    <h2>La banque en ligne pensée pour vous</h2>
+    <p>Gérez vos comptes, déplacez de l'argent, obtenez une carte virtuelle et suivez vos dépenses — le tout depuis votre téléphone.</p>
+    <button onclick="openModal()">Commencer — Gratuit</button>
+  </div>
+  <div class="hero-cards">
+    <div class="card">
+      <h3>Compte courant</h3>
+      <p>12 345,67 €</p>
+      <p>Dernière opération: Paiement - Café 4,50€</p>
+    </div>
+    <div class="card">
+      <h3>Carte</h3>
+      <p>•••• •••• •••• 4242</p>
+      <p>Valide: 12/28</p>
+    </div>
+    <div class="card">
+      <h3>Économies</h3>
+      <p>3 200,00 € — Objectif 5 000 €</p>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h3>Fonctionnalités clés</h3>
+  <div class="features">
+    <div class="card">
+      <h3>Paiements instantanés</h3>
+      <p>Virements en quelques secondes entre comptes Nova Groups Online et IBAN externes.</p>
+    </div>
+    <div class="card">
+      <h3>Catégorisation automatique</h3>
+      <p>Vos dépenses sont classées automatiquement pour mieux piloter votre budget.</p>
+    </div>
+    <div class="card">
+      <h3>Alertes personnalisées</h3>
+      <p>Recevez des notifications pour chaque paiement, découvert ou revenu important.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h3>Tarifs simples</h3>
+  <div class="pricing">
+    <div class="card">
+      <h3>Essentiel</h3>
+      <p>0€/mois</p>
+      <p>Compte courant · Carte virtuelle · Virements SEPA gratuits</p>
+      <button>Choisir Essentiel</button>
+    </div>
+    <div class="card highlight">
+      <h3>Premium</h3>
+      <p>4,99€/mois</p>
+      <p>Carte physique · Découvert autorisé · Assurance voyages</p>
+      <button>Choisir Premium</button>
+    </div>
+    <div class="card">
+      <h3>Pro</h3>
+      <p>12,99€/mois</p>
+      <p>Multi-devises · Comptes d'équipe · API bancaire</p>
+      <button>Choisir Pro</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Nova Groups Online — Tous droits réservés.
+</footer>
+
+<!-- Modal -->
+<div id="signupModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal()">✕</span>
+    <h4>Ouvrir un compte</h4>
+    <p>Commencez en quelques étapes. Aucun dépôt minimum.</p>
+    <input type="text" placeholder="Prénom">
+    <input type="text" placeholder="Nom">
+    <input type="email" placeholder="Email">
+    <button onclick="alert('Merci ! Votre compte est simulé.')">Continuer</button>
+  </div>
+</div>
+
+<script>
+  function openModal() { document.getElementById('signupModal').style.display='flex'; }
+  function closeModal() { document.getElementById('signupModal').style.display='none'; }
+</script>
+
+</body>
+</html>
